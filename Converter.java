@@ -11,24 +11,19 @@ public class Converter {
         double totalInches = meters * METERS_TO_INCHES;
 
         // Calculate feet and inches
-        int feet = (int) (totalInches / INCHES_IN_A_FOOT); // Get the integer feet
+        int feet = (int) (totalInches / INCHES_IN_A_FOOT);
         double inches = totalInches % INCHES_IN_A_FOOT;    // Remaining inches
-
-        // Format the result as "feet' inches\""
         return String.format("%d' %.2f\"", feet, inches);
     }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Prompt the user to enter a distance in meters
         System.out.print("Enter distance in Meters : ");
         double meters = scanner.nextDouble();
 
-        // Call the metersToFeetAndInches method
         String feetAndInches = metersToFeetAndInches(meters);
 
-        // Display the output
         System.out.printf("%.2f meters is : %s\n", meters, feetAndInches);
     }
 }
